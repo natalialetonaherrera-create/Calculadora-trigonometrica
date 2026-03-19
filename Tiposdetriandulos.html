@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tipos de Triángulos</title>
+
+  <!-- Fuente limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#e9ebe6;       /* Fondo suave similar a tu imagen */      /* Texto principal negro grisáceo */
+      --pill:#d0d2cd;     /* Borde/botón gris claro */
+      --pill-border:#5051a6;
+      --tri:#5051a6;      /* Morado de los triángulos */
+      --radius-pill:999px;
+      --shadow:0 8px 28px #7c7c80;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans",sans-serif;
+      background:var(--bg);
+      color:#50589e;
+      line-height:1.45;
+    }
+
+    /* Lienzo principal */
+    .wrap{
+      position:relative;
+      min-height:100svh;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(18px, 4vw, 56px);
+      padding: clamp(20px, 4vw, 40px) clamp(20px, 6vw, 64px);
+      align-items:center;
+      overflow:hidden;
+    }
+
+    /* Disco/semicírculo decorativo a la izquierda */
+    .left{
+      position:relative;
+      padding: clamp(10px, 2vw, 16px);
+    }
+    .circle-deco{
+      position:absolute;
+      left:-40%;
+      top:50%;
+      transform: translateY(-50%);
+      width:120vmin;
+      height:120vmin;
+      border:1.5px #7c7c7c;
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    /* Título y subtítulo */
+    .title{
+      position:relative;
+      max-width: 520px;
+      z-index:1;
+    }
+    .title h1{
+      margin:0 0 8px 0;
+      font-weight:800;
+      font-size: clamp(28px, 6vw, 54px);
+      letter-spacing: .5px;
+    }
+    .title p{
+      margin:0;
+      font-size: clamp(14px, 2vw, 18px);
+      color:#5d5d5d;
+    }
+
+    /* Columna derecha: triángulos + botones */
+    .right{
+      display:grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: clamp(16px, 4.2vh, 32px);
+      align-items:center;
+      padding-right: clamp(0px, 1vw, 12px);
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: auto 1fr;
+      gap: clamp(10px, 3vw, 28px);
+      align-items:center;
+    }
+
+    /* Botón tipo pastilla */
+    .pill-btn{
+      appearance:none;
+      -webkit-appearance:none;
+      border: 2px solid var(--pill-border);
+      background: transparent;
+      color:#5051a6;
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-size: clamp(12px, 1.6vw, 14px);
+      font-weight:600;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: background .15s ease, transform .1s ease, border-color .15s ease;
+      box-shadow: none;
+    }
+    .pill-btn:hover{
+      background: rgba(255,255,255,.55);
+      transform: translateY(-3px);
+      border-color:#5f5f6f;
+    }
+    .pill-btn:active{ transform: translateY(0); }
+
+    /* Triángulos en SVG para mantener proporciones y bordes suaves */
+    .tri{
+      justify-self:end;
+      width: clamp(120px, 22vw, 220px);
+      height: auto;
+      filter: drop-shadow(0 3px 8px #5f5f6f);
+    }
+    .tri path{ fill: var(--tri); }
+
+    /* Secciones destino (al hacer clic) */
+    .info{
+      padding: 64px clamp(20px, 6vw, 64px) 88px;
+      background:#f3f4ef;
+      border-top:1px dashed #5051a6;
+    }
+    .info .card{
+      max-width: 900px;
+      background:white;
+      border-radius:16px;
+      padding:24px;
+      box-shadow: var(--shadow);
+      margin: 0 auto 20px;
+    }
+    .info h2{ margin:0 0 8px; font-size: clamp(20px, 3.2vw, 28px); }
+    .info p{ margin:0; color:#4d4d4d; }
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .wrap{ grid-template-columns: 1fr; gap: 28px; }
+      .circle-deco{ left:-70%; width:160vmin; height:160vmin; opacity:.8; }
+      .right{ gap: 18px; }
+      .tri{ justify-self:start; }
+      .row{ grid-template-columns: 1fr auto; } /* botón a la izquierda en móvil */
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap" role="main">
+    <!-- Columna izquierda -->
+    <section class="left" aria-labelledby="titulo">
+      <div class="circle-deco" aria-hidden="true"></div>
+
+      <div class="title">
+        <h1 style="color: #5051a6;" id="titulo">TIPOS DE TRIANGULOS</h1>
+        <p>Escoge el tipo de triángulo que vas a analizar</p>
+      </div>
+    </section>
+
+    <!-- Columna derecha -->
+    <section class="right" aria-label="Selector de tipos de triángulo">
+      <!-- Fila 1: Rectángulo -->
+      <div class="row">
+        <a href="TriánguloRectángulo.html">
+        <button class="pill-btn" id="btn-rect" type="button" aria-controls="rectangulo">
+          RECTÁNGULO
+        </button>
+        </a>
+
+        <!-- Triángulo rectángulo (ángulo de 90°) -->
+        <svg class="tri" viewBox="0 0 100 100" aria-hidden="true">
+          <!-- vértices (0,0), (0,100), (100,100) -->
+          <path d="M 0 0 L 0 100 L 100 100 Z" />
+        </svg>
+      </div>
+
+      <!-- Fila 2: Acutángulo -->
+      <div class="row">
+        <a href="TriánguloAcutángulo.html">
+        <button class="pill-btn" id="btn-acut" type="button" aria-controls="acutangulo">
+          ACUTÁNGULO
+        </button>
+        </a>
+        <!-- Triángulo acutángulo (todos < 90°) -->
+        <svg class="tri" viewBox="0 0 120 110" aria-hidden="true">
+          <!-- vértices con ángulos agudos -->
+          <path d="M 60 5 L 5 105 L 115 105 Z" />
+        </svg>
+      </div>
+
+      <!-- Fila 3: Obtusángulo -->
+      <div class="row">
+        <a href="TriánguloObtusángulo.html">
+        <button class="pill-btn" id="btn-obtus" type="button" aria-controls="obtusangulo">
+          OBTUSÁNGULO
+        </button>
+        </a>
+
+        <!-- Triángulo obtusángulo (uno > 90°) -->
+        <svg class="tri" viewBox="0 0 200 110" aria-hidden="true">
+          <!-- ángulo obtuso en el vértice izquierdo -->
+          <path d="M 10 100 L 190 100 L 90 40 Z" />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secciones de información (destino del scroll) -->
+  <section class="info" id="rectangulo" tabindex="-1" aria-labelledby="h-rect">
+    <div class="card">
+      <h2 id="h-rect">Triángulo rectángulo</h2>
+      <p>Tiene un ángulo interno de 90°. Los lados adyacentes forman el cateto opuesto y adyacente; el lado opuesto al ángulo recto es la hipotenusa.</p>
+    </div>
+  </section>
+
+  <section class="info" id="acutangulo" tabindex="-1" aria-labelledby="h-acut">
+    <div class="card">
+      <h2 id="h-acut">Triángulo acutángulo</h2>
+      <p>Los tres ángulos internos son menores a 90°. Suele representarse con un triángulo equilátero o isósceles agudo.</p>
+    </div>
+  </section>
+
+  <section class="info" id="obtusangulo" tabindex="-1" aria-labelledby="h-obtus">
+    <div class="card">
+      <h2 id="h-obtus">Triángulo obtusángulo</h2>
+      <p>Presenta un ángulo interno mayor a 90°. Los otros dos ángulos son agudos y la suma total es 180°.</p>
+    </div>
+  </section>
+
+  <script>
+    // Utilidad: desplazamiento suave y foco accesible
+    function goTo(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Enfoca la sección cuando termine el scroll (mejora accesibilidad con teclado/lector)
+      setTimeout(() => el.focus({ preventScroll:true }), 400);
+    }
+
+    // Acciones de los botones
+    document.getElementById('btn-rect')?.addEventListener('click', () => goTo('rectangulo'));
+    document.getElementById('btn-acut')?.addEventListener('click', () => goTo('acutangulo'));
+    document.getElementById('btn-obtus')?.addEventListener('click', () => goTo('obtusangulo'));
+
+    /* Si prefieres que los botones abran otra página:
+      document.getElementById('btn-rect').onclick = () => location.href = 'rectangulo.html';
+      document.getElementById('btn-acut').onclick = () => location.href = 'acutangulo.html';
+      document.getElementById('btn-obtus').onclick = () => location.href = 'obtusangulo.html';
+    */
+  </script>
+</body>
+</html>

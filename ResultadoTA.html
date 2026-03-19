@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Resultados</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#e9ebe6;
+color:#6a6a79;
+font-family:"Inter",sans-serif;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+padding:60px;
+gap:60px;
+}
+
+h1{
+font-size:48px;
+}
+
+.result{
+font-size:22px;
+margin:15px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div>
+
+<h1 style="color:#50589e;">RESULTADOS</h1>
+
+<div class="result">a: <b id="a"></b></div>
+<div class="result">b: <b id="b"></b></div>
+<div class="result">c: <b id="c"></b></div>
+
+<br>
+
+<div class="result">α: <b id="alpha"></b>°</div>
+<div class="result">β: <b id="beta"></b>°</div>
+<div class="result">γ: <b id="gamma"></b>°</div>
+
+<br>
+
+<div class="result">Área: <b id="area"></b></div>
+<div class="result">Perímetro: <b id="perimetro"></b></div>
+
+</div>
+
+<div>
+
+<svg width="600" viewBox="0 0 200 200">
+<polygon points="15,170 145,170 65,40" fill="#5051a6"/>
+</svg>
+
+</div>
+
+</div>
+
+<script>
+
+const data=JSON.parse(sessionStorage.getItem("triangulo"));
+
+for(let k in data){
+let el=document.getElementById(k);
+if(el) el.textContent=data[k];
+}
+
+</script>
+
+</body>
+</html>
